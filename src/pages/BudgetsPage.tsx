@@ -127,8 +127,8 @@ export const BudgetsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center rounded-xl border border-border bg-bg-card p-1">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 w-full sm:w-auto">
+          <div className="inline-flex items-center justify-between sm:justify-start rounded-xl border border-border bg-bg-card p-1 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => shiftMonth(-1)}
@@ -156,7 +156,7 @@ export const BudgetsPage: React.FC = () => {
               setEditingBudget(null);
               setModalOpen(true);
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent-green text-accent-green-fg text-sm font-semibold hover:opacity-90 transition-opacity"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accent-green text-accent-green-fg text-sm font-semibold hover:opacity-90 transition-opacity w-full sm:w-auto"
           >
             <Plus className="w-4 h-4" />
             <span>Create Budget</span>
@@ -365,61 +365,121 @@ export const BudgetsPage: React.FC = () => {
             No prior month budget history recorded before {formatMonthYear(selectedMonth, selectedYear)}.
           </p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-border text-text-secondary uppercase tracking-wider text-[11px]">
-                  <th className="py-2.5 pr-4 font-semibold">Period</th>
-                  <th className="py-2.5 px-3 font-semibold">Scope</th>
-                  <th className="py-2.5 px-3 font-semibold text-right">Budgeted</th>
-                  <th className="py-2.5 px-3 font-semibold text-right">Actual Spent</th>
-                  <th className="py-2.5 px-3 font-semibold text-right">Variance</th>
-                  <th className="py-2.5 pl-3 font-semibold text-right">Outcome</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border-subtle">
-                {previousBudgets.map(({ budget, spent, remaining, status }) => (
-                  <tr key={budget.id} className="hover:bg-bg-hover/60 transition-colors">
-                    <td className="py-3 pr-4 font-semibold text-text-primary whitespace-nowrap">
-                      {formatMonthYear(budget.month, budget.year)}
-                    </td>
-                    <td className="py-3 px-3 text-text-primary">{budget.category}</td>
-                    <td className="py-3 px-3 text-right tabular-nums text-text-secondary">
-                      {formatCurrency(budget.amount, currency)}
-                    </td>
-                    <td className="py-3 px-3 text-right tabular-nums font-semibold text-text-primary">
-                      {formatCurrency(spent, currency)}
-                    </td>
-                    <td
-                      className={`py-3 px-3 text-right tabular-nums font-semibold ${
-                        remaining >= 0 ? 'text-accent-green' : 'text-accent-danger'
-                      }`}
-                    >
-                      {remaining >= 0
-                        ? `+${formatCurrency(remaining, currency)}`
-                        : `-${formatCurrency(Math.abs(remaining), currency)}`}
-                    </td>
-                    <td className="py-3 pl-3 text-right">
-                      <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-semibold ${
-                          status === 'exceeded'
-                            ? 'bg-accent-danger-soft text-accent-danger'
-                            : 'bg-accent-green-soft text-accent-green'
+          <>
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-border text-text-secondary uppercase tracking-wider text-[11px]">
+                    <th className="py-2.5 pr-4 font-semibold">Period</th>
+                    <th className="py-2.5 px-3 font-semibold">Scope</th>
+                    <th className="py-2.5 px-3 font-semibold text-right">Budgeted</th>
+                    <th className="py-2.5 px-3 font-semibold text-right">Actual Spent</th>
+                    <th className="py-2.5 px-3 font-semibold text-right">Variance</th>
+                    <th className="py-2.5 pl-3 font-semibold text-right">Outcome</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border-subtle">
+                  {previousBudgets.map(({ budget, spent, remaining, status }) => (
+                    <tr key={budget.id} className="hover:bg-bg-hover/60 transition-colors">
+                      <td className="py-3 pr-4 font-semibold text-text-primary whitespace-nowrap">
+                        {formatMonthYear(budget.month, budget.year)}
+                      </td>
+                      <td className="py-3 px-3 text-text-primary">{budget.category}</td>
+                      <td className="py-3 px-3 text-right tabular-nums text-text-secondary">
+                        {formatCurrency(budget.amount, currency)}
+                      </td>
+                      <td className="py-3 px-3 text-right tabular-nums font-semibold text-text-primary">
+                        {formatCurrency(spent, currency)}
+                      </td>
+                      <td
+                        className={`py-3 px-3 text-right tabular-nums font-semibold ${
+                          remaining >= 0 ? 'text-accent-green' : 'text-accent-danger'
                         }`}
                       >
-                        {status === 'exceeded' ? (
-                          <AlertTriangle className="w-3 h-3" />
-                        ) : (
-                          <CheckCircle2 className="w-3 h-3" />
-                        )}
-                        <span>{status === 'exceeded' ? 'Overspent' : 'Within Limit'}</span>
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                        {remaining >= 0
+                          ? `+${formatCurrency(remaining, currency)}`
+                          : `-${formatCurrency(Math.abs(remaining), currency)}`}
+                      </td>
+                      <td className="py-3 pl-3 text-right">
+                        <span
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-semibold ${
+                            status === 'exceeded'
+                              ? 'bg-accent-danger-soft text-accent-danger'
+                              : 'bg-accent-green-soft text-accent-green'
+                          }`}
+                        >
+                          {status === 'exceeded' ? (
+                            <AlertTriangle className="w-3 h-3" />
+                          ) : (
+                            <CheckCircle2 className="w-3 h-3" />
+                          )}
+                          <span>{status === 'exceeded' ? 'Overspent' : 'Within Limit'}</span>
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="md:hidden space-y-2.5">
+              {previousBudgets.map(({ budget, spent, remaining, status }) => (
+                <div
+                  key={budget.id}
+                  className="p-3.5 rounded-xl bg-bg-elevated border border-border-subtle space-y-2 text-xs"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-bold text-text-primary truncate">{budget.category}</p>
+                      <p className="text-[11px] text-text-secondary">
+                        {formatMonthYear(budget.month, budget.year)}
+                      </p>
+                    </div>
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold shrink-0 ${
+                        status === 'exceeded'
+                          ? 'bg-accent-danger-soft text-accent-danger'
+                          : 'bg-accent-green-soft text-accent-green'
+                      }`}
+                    >
+                      {status === 'exceeded' ? (
+                        <AlertTriangle className="w-3 h-3" />
+                      ) : (
+                        <CheckCircle2 className="w-3 h-3" />
+                      )}
+                      <span>{status === 'exceeded' ? 'Overspent' : 'Within Limit'}</span>
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 pt-1.5 border-t border-border-subtle tabular-nums">
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-text-secondary">Budget</p>
+                      <p className="font-semibold text-text-primary mt-0.5 truncate">
+                        {formatCurrency(budget.amount, currency)}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-text-secondary">Spent</p>
+                      <p className="font-semibold text-text-primary mt-0.5 truncate">
+                        {formatCurrency(spent, currency)}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[10px] uppercase tracking-wider text-text-secondary">Variance</p>
+                      <p
+                        className={`font-semibold mt-0.5 truncate ${
+                          remaining >= 0 ? 'text-accent-green' : 'text-accent-danger'
+                        }`}
+                      >
+                        {remaining >= 0
+                          ? `+${formatCurrency(remaining, currency)}`
+                          : `-${formatCurrency(Math.abs(remaining), currency)}`}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </section>
 

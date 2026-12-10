@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   ArrowDownLeft,
@@ -48,6 +48,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const { user, signOut, isDemoMode } = useAuth();
   const { profile } = useFinance();
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseMobile();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen, onCloseMobile]);
 
   const displayName = profile?.full_name || user?.fullName || 'Account Holder';
   const displayEmail = profile?.email || user?.email || '';
@@ -154,7 +168,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </nav>
 
         {/* Bottom User Profile Section */}
-        <div className="p-3 border-t border-border shrink-0">
+        <div
+          className={`p-3 border-t border-border shrink-0 ${
+            isMobileDrawer ? 'pb-[calc(0.75rem+env(safe-area-inset-bottom))]' : ''
+          }`}
+        >
           <div
             className={`flex items-center ${
               isCollapsed ? 'justify-center' : 'justify-between gap-2.5'
@@ -215,7 +233,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-[272px] max-w-[85vw] h-full shadow-elevated">
+          <aside className="relative z-10 w-[272px] max-w-[85vw] h-[100dvh] shadow-elevated">
             {renderNavContent(true)}
           </aside>
         </div>

@@ -75,25 +75,26 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ title, subtitle, childre
       </div>
 
       {/* Right Form Column */}
-      <div className="lg:col-span-7 flex flex-col min-h-screen">
-        <div className="flex items-center justify-between px-6 py-5">
-          <div className="lg:hidden">
+      <div className="lg:col-span-7 flex flex-col min-h-screen min-h-[100dvh] min-w-0">
+        <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-4 sm:py-5">
+          <div className="lg:hidden min-w-0">
             <SpendlyLogo size="sm" showTagline />
           </div>
-          <div className="ml-auto flex items-center gap-2.5">
+          <div className="ml-auto flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setShowSetup(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-border bg-bg-card hover:bg-bg-hover text-text-secondary hover:text-text-primary transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border border-border bg-bg-card hover:bg-bg-hover text-text-secondary hover:text-text-primary transition-colors"
             >
-              <Database className="w-3.5 h-3.5 text-accent-blue" />
-              <span>Setup Guide</span>
+              <Database className="w-3.5 h-3.5 text-accent-blue shrink-0" />
+              <span className="hidden min-[400px]:inline">Setup Guide</span>
+              <span className="min-[400px]:hidden">Setup</span>
             </button>
             <ThemeToggle variant="icon" />
           </div>
         </div>
 
-        <div className="flex-1 flex items-center justify-center px-5 py-6">
+        <div className="flex-1 flex items-center justify-center px-4 sm:px-5 py-5 sm:py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           <div className="w-full max-w-md space-y-5">
             <div>
               <h1 className="text-2xl font-bold text-text-primary tracking-tight">{title}</h1>
@@ -132,7 +133,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ title, subtitle, childre
               </div>
             )}
 
-            <div className="bank-card p-6 sm:p-7">{children}</div>
+            <div className="bank-card p-5 sm:p-7">{children}</div>
           </div>
         </div>
       </div>

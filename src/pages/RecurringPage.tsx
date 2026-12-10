@@ -195,14 +195,14 @@ export const RecurringPage: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center p-1 rounded-xl bg-bg-card border border-border">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3">
+        <div className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center p-1 rounded-xl bg-bg-card border border-border">
           {(['all', 'active', 'inactive'] as const).map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize transition-all text-center ${
                 statusFilter === st
                   ? 'bg-accent-green text-accent-green-fg'
                   : 'text-text-secondary hover:text-text-primary'
@@ -217,7 +217,7 @@ export const RecurringPage: React.FC = () => {
           value={freqFilter}
           onChange={(e) => setFreqFilter(e.target.value as 'all' | RecurringFrequency)}
           aria-label="Filter by frequency"
-          className="bank-input px-3 py-2 text-xs font-semibold"
+          className="bank-input w-full sm:w-auto px-3 py-2 text-xs font-semibold"
         >
           <option value="all">All Frequencies</option>
           <option value="weekly">Weekly</option>

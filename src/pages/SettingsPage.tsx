@@ -236,7 +236,7 @@ export const SettingsPage: React.FC = () => {
       </div>
 
       {/* 1. Profile & Financial Preferences */}
-      <form onSubmit={handleSaveProfile} className="bank-card p-6 space-y-5">
+      <form onSubmit={handleSaveProfile} className="bank-card p-4 sm:p-6 space-y-5">
         <div className="flex items-center gap-2.5 pb-3 border-b border-border-subtle">
           <UserIcon className="w-4 h-4 text-accent-green" />
           <h3 className="text-sm font-bold text-text-primary">Profile & Currency Settings</h3>
@@ -352,7 +352,7 @@ export const SettingsPage: React.FC = () => {
       </form>
 
       {/* 2. Theme Preferences */}
-      <section className="bank-card p-6 space-y-4">
+      <section className="bank-card p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border-subtle">
           <div>
             <h3 className="text-sm font-bold text-text-primary">Midnight Banking Appearance</h3>
@@ -441,7 +441,7 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* 3. Data Preferences & Backend Connection */}
-      <section className="bank-card p-6 space-y-4">
+      <section className="bank-card p-4 sm:p-6 space-y-4">
         <div className="flex items-center gap-2.5 pb-3 border-b border-border-subtle">
           <Database className="w-4 h-4 text-accent-blue" />
           <h3 className="text-sm font-bold text-text-primary">Data Preferences & Sync</h3>
@@ -474,11 +474,11 @@ export const SettingsPage: React.FC = () => {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={handleExportAllCsv}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-bg-elevated hover:bg-bg-hover text-xs font-semibold text-text-primary transition-colors"
+            className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2 rounded-xl border border-border bg-bg-elevated hover:bg-bg-hover text-xs font-semibold text-text-primary transition-colors"
           >
             <Download className="w-4 h-4 text-accent-green" />
             <span>Export Transactions CSV</span>
@@ -487,7 +487,7 @@ export const SettingsPage: React.FC = () => {
           <button
             type="button"
             onClick={handleExportAllJson}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-bg-elevated hover:bg-bg-hover text-xs font-semibold text-text-primary transition-colors"
+            className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2 rounded-xl border border-border bg-bg-elevated hover:bg-bg-hover text-xs font-semibold text-text-primary transition-colors"
           >
             <Download className="w-4 h-4 text-accent-blue" />
             <span>Export Full JSON Backup</span>
@@ -497,7 +497,7 @@ export const SettingsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setConfirmResetOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-accent-warning/30 bg-accent-warning-soft text-accent-warning text-xs font-semibold hover:opacity-90 transition-opacity"
+              className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2 rounded-xl border border-accent-warning/30 bg-accent-warning-soft text-accent-warning text-xs font-semibold hover:opacity-90 transition-opacity"
             >
               <RefreshCw className="w-4 h-4" />
               <span>Restore Demo Sample Data</span>
@@ -507,7 +507,7 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* 4. Data Management */}
-      <section className="bank-card p-6 space-y-4" aria-label="Data Management">
+      <section className="bank-card p-4 sm:p-6 space-y-4" aria-label="Data Management">
         <div className="flex items-center justify-between gap-3 pb-3 border-b border-border-subtle">
           <div className="flex items-center gap-2.5">
             <Trash2 className="w-4 h-4 text-accent-danger" />
@@ -541,7 +541,7 @@ export const SettingsPage: React.FC = () => {
               type="button"
               disabled={resetting}
               onClick={() => setActiveResetScope('transactions')}
-              className="px-4 py-2 rounded-xl border border-accent-warning/40 bg-accent-warning-soft text-accent-warning text-xs font-semibold hover:opacity-90 transition-opacity shrink-0 disabled:opacity-50"
+              className="w-full sm:w-auto px-4 py-2 rounded-xl border border-accent-warning/40 bg-accent-warning-soft text-accent-warning text-xs font-semibold hover:opacity-90 transition-opacity shrink-0 disabled:opacity-50"
             >
               Reset Transactions
             </button>
@@ -564,7 +564,7 @@ export const SettingsPage: React.FC = () => {
               type="button"
               disabled={resetting}
               onClick={() => setActiveResetScope('financial_data')}
-              className="px-4 py-2 rounded-xl border border-accent-danger/40 bg-accent-danger-soft text-accent-danger text-xs font-semibold hover:opacity-90 transition-opacity shrink-0 disabled:opacity-50"
+              className="w-full sm:w-auto px-4 py-2 rounded-xl border border-accent-danger/40 bg-accent-danger-soft text-accent-danger text-xs font-semibold hover:opacity-90 transition-opacity shrink-0 disabled:opacity-50"
             >
               Reset Financial Data
             </button>
@@ -587,7 +587,7 @@ export const SettingsPage: React.FC = () => {
               type="button"
               disabled={resetting}
               onClick={() => setActiveResetScope('start_fresh')}
-              className="px-4 py-2 rounded-xl bg-accent-danger text-white text-xs font-semibold hover:opacity-90 transition-opacity shrink-0 disabled:opacity-50"
+              className="w-full sm:w-auto px-4 py-2 rounded-xl bg-accent-danger text-white text-xs font-semibold hover:opacity-90 transition-opacity shrink-0 disabled:opacity-50"
             >
               Start Fresh
             </button>
@@ -596,8 +596,8 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* 5. Password Management & Account */}
-      <section className="bank-card p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
+      <section className="bank-card p-4 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border-subtle">
           <div className="flex items-center gap-2.5">
             <KeyRound className="w-4 h-4 text-accent-green" />
             <h3 className="text-sm font-bold text-text-primary">Security & Password Management</h3>
@@ -649,7 +649,7 @@ export const SettingsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             <p className="text-xs text-text-secondary">
               {isDemoMode
                 ? 'Password updates require live Supabase Authentication.'
@@ -658,7 +658,7 @@ export const SettingsPage: React.FC = () => {
             <button
               type="submit"
               disabled={passwordBusy}
-              className="px-4 py-2 rounded-xl border border-border bg-bg-elevated hover:bg-bg-hover text-xs font-semibold text-text-primary transition-colors disabled:opacity-50"
+              className="w-full sm:w-auto px-4 py-2 rounded-xl border border-border bg-bg-elevated hover:bg-bg-hover text-xs font-semibold text-text-primary transition-colors disabled:opacity-50 shrink-0"
             >
               {passwordBusy ? 'Updating...' : 'Update Password'}
             </button>

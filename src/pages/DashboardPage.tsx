@@ -126,16 +126,16 @@ export const DashboardPage: React.FC = () => {
         {/* Main Balance Hero Card */}
         <section
           aria-label="Total Available Balance"
-          className="xl:col-span-8 bank-card p-6 sm:p-7 flex flex-col justify-between gap-6"
+          className="xl:col-span-8 bank-card p-5 sm:p-7 flex flex-col justify-between gap-6 min-w-0"
         >
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-            <div className="space-y-2">
+            <div className="space-y-2 min-w-0">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-text-secondary">
-                <Landmark className="w-4 h-4 text-accent-green" />
+                <Landmark className="w-4 h-4 text-accent-green shrink-0" />
                 <span>Total Available Balance</span>
               </div>
 
-              <div className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-text-primary leading-none">
+              <div className="text-[28px] sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-text-primary leading-none break-words">
                 <AnimatedCounter
                   value={totals.totalBalance}
                   formatter={(v) => formatCurrency(v, currency)}
@@ -168,7 +168,7 @@ export const DashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex sm:flex-col items-start sm:items-end justify-between gap-2 bg-bg-elevated border border-border rounded-xl px-4 py-3">
+            <div className="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between gap-2 bg-bg-elevated border border-border rounded-xl px-4 py-3 shrink-0">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
                 Account Currency
               </span>
@@ -234,7 +234,7 @@ export const DashboardPage: React.FC = () => {
         {/* Quick Actions & Wealth Pulse */}
         <section
           aria-label="Quick Actions"
-          className="xl:col-span-4 bank-card p-6 flex flex-col justify-between gap-5"
+          className="xl:col-span-4 bank-card p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0"
         >
           <div>
             <h2 className="text-sm font-bold text-text-primary">Quick Actions</h2>
@@ -418,7 +418,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         <div
-          className="inline-flex items-center p-1 rounded-xl bg-bg-card border border-border self-start"
+          className="w-full sm:w-auto grid grid-cols-4 sm:inline-flex items-center p-1 rounded-xl bg-bg-card border border-border self-start"
           role="group"
           aria-label="Analytics timeframe"
         >
@@ -427,7 +427,7 @@ export const DashboardPage: React.FC = () => {
               key={opt.value}
               type="button"
               onClick={() => setTimeframe(opt.value)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-2 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-center ${
                 timeframe === opt.value
                   ? 'bg-accent-green text-accent-green-fg shadow-sm'
                   : 'text-text-secondary hover:text-text-primary'
@@ -442,13 +442,13 @@ export const DashboardPage: React.FC = () => {
       {/* Row 3: Income vs Expense Chart + Category Breakdown */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         {/* Income vs Expense */}
-        <div className="xl:col-span-7 bank-card p-5 sm:p-6">
-          <div className="flex items-center justify-between mb-4">
+        <div className="xl:col-span-7 bank-card p-5 sm:p-6 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
               <h3 className="text-sm font-bold text-text-primary">Income vs Expense</h3>
               <p className="text-xs text-text-secondary">Comparative cashflow by {timeframe} window</p>
             </div>
-            <div className="flex items-center gap-4 text-xs">
+            <div className="flex items-center gap-4 text-xs shrink-0">
               <span className="flex items-center gap-1.5 text-text-secondary">
                 <span className="w-2.5 h-2.5 rounded-sm bg-accent-green" />
                 Income
@@ -509,7 +509,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Category-wise Expense Breakdown */}
-        <div className="xl:col-span-5 bank-card p-5 sm:p-6 flex flex-col">
+        <div className="xl:col-span-5 bank-card p-5 sm:p-6 flex flex-col min-w-0">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h3 className="text-sm font-bold text-text-primary">Category-wise Expenses</h3>
@@ -585,7 +585,7 @@ export const DashboardPage: React.FC = () => {
       {/* Row 4: Monthly Spending Trends + Financial Activity Graph */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Monthly Spending Trends */}
-        <div className="bank-card p-5 sm:p-6">
+        <div className="bank-card p-5 sm:p-6 min-w-0">
           <div className="mb-4">
             <h3 className="text-sm font-bold text-text-primary">Spending Trends</h3>
             <p className="text-xs text-text-secondary">Outflow trajectory over {timeframe} intervals</p>
@@ -637,7 +637,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Financial Activity Graph (Net Cashflow) */}
-        <div className="bank-card p-5 sm:p-6">
+        <div className="bank-card p-5 sm:p-6 min-w-0">
           <div className="mb-4">
             <h3 className="text-sm font-bold text-text-primary">Financial Activity Graph</h3>
             <p className="text-xs text-text-secondary">Net cashflow (surplus/deficit) per interval</p>
@@ -692,7 +692,7 @@ export const DashboardPage: React.FC = () => {
       {/* Row 5: Recent Transactions + Budget Pulse */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         {/* Recent Transactions */}
-        <div className="xl:col-span-8 bank-card p-5 sm:p-6">
+        <div className="xl:col-span-8 bank-card p-5 sm:p-6 min-w-0">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-text-primary">Recent Transactions</h3>
@@ -772,7 +772,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Current Month Budgets Snapshot */}
-        <div className="xl:col-span-4 bank-card p-5 sm:p-6 flex flex-col justify-between">
+        <div className="xl:col-span-4 bank-card p-5 sm:p-6 flex flex-col justify-between min-w-0">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -809,9 +809,9 @@ export const DashboardPage: React.FC = () => {
 
                   return (
                     <div key={budget.id} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-text-primary">{budget.category}</span>
-                        <span className="tabular-nums text-text-secondary">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-text-primary truncate">{budget.category}</span>
+                        <span className="tabular-nums text-text-secondary shrink-0">
                           {formatCurrency(spent, currency)} / {formatCurrency(budget.amount, currency)}
                         </span>
                       </div>

@@ -44,7 +44,7 @@ export const AppLayout: React.FC = () => {
   const pageTitle = ROUTE_TITLES[location.pathname] ?? 'Spendly';
 
   return (
-    <div className="min-h-screen flex bg-bg-main text-text-primary theme-transition">
+    <div className="min-h-screen min-h-[100dvh] flex bg-bg-main text-text-primary theme-transition overflow-x-clip">
       <Sidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
@@ -59,7 +59,7 @@ export const AppLayout: React.FC = () => {
           onOpenSupabaseSetup={() => setShowSupabaseSetup(true)}
         />
 
-        <main className="flex-1 p-4 sm:p-6 pb-24 lg:pb-8 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-8 max-w-[1440px] w-full min-w-0 mx-auto">
           {!isDemoMode && error && (
             <div
               role="alert"
@@ -108,13 +108,13 @@ export const AppLayout: React.FC = () => {
       {/* Dedicated Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile Navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-16 bg-bg-sidebar/95 backdrop-blur-md border-t border-border px-2 flex items-center justify-around"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 min-h-16 bg-bg-sidebar/95 backdrop-blur-md border-t border-border px-1.5 sm:px-2 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] flex items-center justify-around"
       >
         <NavLink
           to="/"
           end
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-medium ${
+            `flex flex-col items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] font-medium ${
               isActive ? 'text-accent-green' : 'text-text-secondary'
             }`
           }
@@ -126,7 +126,7 @@ export const AppLayout: React.FC = () => {
         <NavLink
           to="/transactions"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-medium ${
+            `flex flex-col items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] font-medium ${
               isActive ? 'text-accent-green' : 'text-text-secondary'
             }`
           }
@@ -139,7 +139,7 @@ export const AppLayout: React.FC = () => {
           type="button"
           onClick={() => setQuickModal('expense')}
           aria-label="Quick add transaction"
-          className="w-11 h-11 -mt-4 rounded-2xl bg-accent-green text-accent-green-fg shadow-elevated flex items-center justify-center hover:opacity-95 transition-opacity"
+          className="w-11 h-11 -mt-4 rounded-2xl bg-accent-green text-accent-green-fg shadow-elevated flex items-center justify-center hover:opacity-95 transition-opacity shrink-0"
         >
           <Plus className="w-5 h-5 stroke-[2.5]" />
         </button>
@@ -147,7 +147,7 @@ export const AppLayout: React.FC = () => {
         <NavLink
           to="/budgets"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-medium ${
+            `flex flex-col items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] font-medium ${
               isActive ? 'text-accent-green' : 'text-text-secondary'
             }`
           }
@@ -159,7 +159,7 @@ export const AppLayout: React.FC = () => {
         <NavLink
           to="/analytics"
           className={({ isActive }) =>
-            `flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-medium ${
+            `flex flex-col items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] font-medium ${
               isActive ? 'text-accent-green' : 'text-text-secondary'
             }`
           }

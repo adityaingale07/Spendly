@@ -200,7 +200,7 @@ export const ReportsPage: React.FC = () => {
 
       {/* Report Type Selector & Period Controls */}
       <div className="bank-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5">
           {[
             { id: 'monthly_expense' as const, label: 'Monthly Expense Report' },
             { id: 'monthly_income' as const, label: 'Monthly Income Report' },
@@ -211,7 +211,7 @@ export const ReportsPage: React.FC = () => {
               key={item.id}
               type="button"
               onClick={() => setScope(item.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold transition-all text-center ${
                 scope === item.id
                   ? 'bg-accent-green text-accent-green-fg'
                   : 'bg-bg-elevated text-text-secondary hover:text-text-primary'
@@ -222,13 +222,13 @@ export const ReportsPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="grid grid-cols-2 sm:flex items-center gap-2.5 w-full lg:w-auto">
           {(scope === 'monthly_expense' || scope === 'monthly_income') && (
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(Number(e.target.value))}
               aria-label="Report month"
-              className="bank-input px-3 py-1.5 text-xs font-semibold"
+              className="bank-input w-full sm:w-auto px-3 py-1.5 text-xs font-semibold"
             >
               {MONTHS.map((m, i) => (
                 <option key={m} value={i + 1}>
@@ -242,7 +242,7 @@ export const ReportsPage: React.FC = () => {
             value={selectedYear}
             onChange={(e) => setSelectedYear(Number(e.target.value))}
             aria-label="Report year"
-            className="bank-input px-3 py-1.5 text-xs font-semibold"
+            className="bank-input w-full sm:w-auto px-3 py-1.5 text-xs font-semibold"
           >
             {availableYears.map((y) => (
               <option key={y} value={y}>
@@ -303,7 +303,7 @@ export const ReportsPage: React.FC = () => {
                 <span>Download CSV</span>
               </button>
             </div>
-            <div className="overflow-x-auto">
+            <div className="hidden md:block print:block overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-border bg-bg-elevated/70 text-[11px] uppercase tracking-wider text-text-secondary">
@@ -343,6 +343,44 @@ export const ReportsPage: React.FC = () => {
                 </tbody>
               </table>
             </div>
+
+            <div className="md:hidden print:hidden divide-y divide-border-subtle">
+              {yearlyRows.map((row) => (
+                <div key={row.month} className="p-4 space-y-2 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-text-primary">{row.month}</span>
+                    <span className="text-[11px] text-text-secondary tabular-nums">
+                      {row.count} {row.count === 1 ? 'entry' : 'entries'} ·{' '}
+                      {row.income > 0 ? `${row.savingsRate.toFixed(1)}% saved` : '—'}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 tabular-nums">
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-text-secondary">Income</p>
+                      <p className="font-semibold text-accent-green mt-0.5 truncate">
+                        {formatCurrency(row.income, currency)}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-wider text-text-secondary">Expenses</p>
+                      <p className="font-semibold text-accent-danger mt-0.5 truncate">
+                        {formatCurrency(row.expense, currency)}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[10px] uppercase tracking-wider text-text-secondary">Net</p>
+                      <p
+                        className={`font-bold mt-0.5 truncate ${
+                          row.net >= 0 ? 'text-text-primary' : 'text-accent-danger'
+                        }`}
+                      >
+                        {formatCurrency(row.net, currency)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       ) : scope === 'full_ledger' ? (
@@ -363,7 +401,7 @@ export const ReportsPage: React.FC = () => {
               <span>Export All ({transactions.length})</span>
             </button>
           </div>
-          <div className="overflow-x-auto max-h-[520px]">
+          <div className="hidden md:block print:block overflow-x-auto max-h-[520px]">
             <table className="w-full text-left text-xs">
               <thead className="sticky top-0 bg-bg-elevated border-b border-border text-[11px] uppercase tracking-wider text-text-secondary">
                 <tr>
@@ -397,12 +435,32 @@ export const ReportsPage: React.FC = () => {
               </tbody>
             </table>
           </div>
+
+          <div className="md:hidden print:hidden divide-y divide-border-subtle max-h-[520px] overflow-y-auto">
+            {transactions.map((tx) => (
+              <div key={tx.id} className="p-4 flex items-start justify-between gap-3 text-xs">
+                <div className="min-w-0 space-y-0.5">
+                  <p className="font-semibold text-text-primary truncate">{tx.title}</p>
+                  <p className="text-[11px] text-text-secondary">
+                    {formatDisplayDate(tx.date, dateFormat)} · {tx.category} · {tx.payment_method}
+                  </p>
+                </div>
+                <span
+                  className={`font-bold tabular-nums shrink-0 ${
+                    tx.type === 'income' ? 'text-accent-green' : 'text-accent-danger'
+                  }`}
+                >
+                  {formatCurrency(tx.amount, currency)}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       ) : (
         /* Monthly Income or Monthly Expense Report */
         <div className="space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-5 bank-card p-5 space-y-4">
+            <div className="lg:col-span-5 bank-card p-5 space-y-4 min-w-0">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold text-text-primary">
@@ -450,15 +508,15 @@ export const ReportsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bank-card overflow-hidden">
-              <div className="px-5 py-4 border-b border-border flex items-center justify-between">
+            <div className="lg:col-span-7 bank-card overflow-hidden min-w-0">
+              <div className="px-5 py-4 border-b border-border flex items-center justify-between gap-2">
                 <h3 className="text-sm font-bold text-text-primary">
                   Line Items ({activeMonthlyList.length})
                 </h3>
                 <button
                   type="button"
                   onClick={handlePrimaryExport}
-                  className="text-xs font-semibold text-accent-green hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-semibold text-accent-green hover:underline inline-flex items-center gap-1 shrink-0"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Export CSV</span>
@@ -469,38 +527,61 @@ export const ReportsPage: React.FC = () => {
                   No entries for {formatMonthYear(selectedMonth, selectedYear)}.
                 </div>
               ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead>
-                      <tr className="border-b border-border bg-bg-elevated/70 text-[11px] uppercase tracking-wider text-text-secondary">
-                        <th className="py-3 px-5 font-semibold">Date</th>
-                        <th className="py-3 px-4 font-semibold">Title</th>
-                        <th className="py-3 px-4 font-semibold">Category</th>
-                        <th className="py-3 px-4 font-semibold">Method</th>
-                        <th className="py-3 px-5 font-semibold text-right">Amount</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-border-subtle">
-                      {activeMonthlyList.map((tx) => (
-                        <tr key={tx.id} className="hover:bg-bg-hover/60">
-                          <td className="py-3 px-5 whitespace-nowrap text-text-secondary">
-                            {formatDisplayDate(tx.date, dateFormat)}
-                          </td>
-                          <td className="py-3 px-4 font-semibold text-text-primary">{tx.title}</td>
-                          <td className="py-3 px-4 text-text-primary">{tx.category}</td>
-                          <td className="py-3 px-4 text-text-secondary">{tx.payment_method}</td>
-                          <td
-                            className={`py-3 px-5 text-right tabular-nums font-bold ${
-                              tx.type === 'income' ? 'text-accent-green' : 'text-accent-danger'
-                            }`}
-                          >
-                            {formatCurrency(tx.amount, currency)}
-                          </td>
+                <>
+                  <div className="hidden md:block print:block overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-border bg-bg-elevated/70 text-[11px] uppercase tracking-wider text-text-secondary">
+                          <th className="py-3 px-5 font-semibold">Date</th>
+                          <th className="py-3 px-4 font-semibold">Title</th>
+                          <th className="py-3 px-4 font-semibold">Category</th>
+                          <th className="py-3 px-4 font-semibold">Method</th>
+                          <th className="py-3 px-5 font-semibold text-right">Amount</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-border-subtle">
+                        {activeMonthlyList.map((tx) => (
+                          <tr key={tx.id} className="hover:bg-bg-hover/60">
+                            <td className="py-3 px-5 whitespace-nowrap text-text-secondary">
+                              {formatDisplayDate(tx.date, dateFormat)}
+                            </td>
+                            <td className="py-3 px-4 font-semibold text-text-primary">{tx.title}</td>
+                            <td className="py-3 px-4 text-text-primary">{tx.category}</td>
+                            <td className="py-3 px-4 text-text-secondary">{tx.payment_method}</td>
+                            <td
+                              className={`py-3 px-5 text-right tabular-nums font-bold ${
+                                tx.type === 'income' ? 'text-accent-green' : 'text-accent-danger'
+                              }`}
+                            >
+                              {formatCurrency(tx.amount, currency)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="md:hidden print:hidden divide-y divide-border-subtle">
+                    {activeMonthlyList.map((tx) => (
+                      <div key={tx.id} className="p-4 flex items-start justify-between gap-3 text-xs">
+                        <div className="min-w-0 space-y-0.5">
+                          <p className="font-semibold text-text-primary truncate">{tx.title}</p>
+                          <p className="text-[11px] text-text-secondary">
+                            {formatDisplayDate(tx.date, dateFormat)} · {tx.category} ·{' '}
+                            {tx.payment_method}
+                          </p>
+                        </div>
+                        <span
+                          className={`font-bold tabular-nums shrink-0 ${
+                            tx.type === 'income' ? 'text-accent-green' : 'text-accent-danger'
+                          }`}
+                        >
+                          {formatCurrency(tx.amount, currency)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </>
               )}
             </div>
           </div>

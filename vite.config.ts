@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { spendlyPwaPrecachePlugin } from './scripts/pwaPrecachePlugin.mjs';
 
 const srcPath = decodeURIComponent(new URL('./src', import.meta.url).pathname).replace(
   /^\/([A-Za-z]:)/,
@@ -7,7 +8,7 @@ const srcPath = decodeURIComponent(new URL('./src', import.meta.url).pathname).r
 );
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), spendlyPwaPrecachePlugin()],
   resolve: {
     alias: {
       '@': srcPath,

@@ -66,14 +66,14 @@ export const TopNav: React.FC<TopNavProps> = ({
       .join('') || 'SP';
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-bg-sidebar/95 backdrop-blur-sm border-b border-border px-4 sm:px-6 flex items-center justify-between gap-3 theme-transition">
+    <header className="sticky top-0 z-30 h-16 bg-bg-sidebar/95 backdrop-blur-sm border-b border-border px-3.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 theme-transition">
       {/* Left: Mobile menu button + Current Page Title */}
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Open navigation menu"
-          className="lg:hidden h-9 w-9 rounded-xl border border-border bg-bg-card hover:bg-bg-hover flex items-center justify-center text-text-primary"
+          className="lg:hidden h-9 w-9 rounded-xl border border-border bg-bg-card hover:bg-bg-hover flex items-center justify-center text-text-primary shrink-0"
         >
           <Menu className="w-5 h-5" />
         </button>
@@ -127,7 +127,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bank-card-elevated border border-border shadow-elevated overflow-hidden z-40">
+            <div className="fixed inset-x-3 top-[4.25rem] sm:inset-auto sm:absolute sm:right-0 sm:top-auto sm:mt-2 sm:w-96 bank-card-elevated border border-border shadow-elevated overflow-hidden z-40">
               <div className="px-4 py-3 border-b border-border flex items-center justify-between">
                 <div>
                   <p className="text-sm font-bold text-text-primary">Financial Alerts</p>
@@ -213,7 +213,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           </button>
 
           {showProfileMenu && (
-            <div className="absolute right-0 mt-2 w-60 bank-card-elevated border border-border shadow-elevated overflow-hidden z-40">
+            <div className="absolute right-0 mt-2 w-60 max-w-[calc(100vw-1.5rem)] bank-card-elevated border border-border shadow-elevated overflow-hidden z-40">
               <div className="px-4 py-3 border-b border-border">
                 <p className="text-sm font-bold text-text-primary truncate">{displayName}</p>
                 <p className="text-xs text-text-secondary truncate">{displayEmail}</p>

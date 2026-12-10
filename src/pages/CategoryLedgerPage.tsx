@@ -204,8 +204,8 @@ export const CategoryLedgerPage: React.FC<CategoryLedgerPageProps> = ({ mode }) 
 
       {/* Category Breakdown Grid + Bar Chart */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <div className="xl:col-span-7 bank-card p-5 sm:p-6">
-          <div className="flex items-center justify-between mb-4">
+        <div className="xl:col-span-7 bank-card p-5 sm:p-6 min-w-0">
+          <div className="flex items-center justify-between gap-2 mb-4">
             <div>
               <h3 className="text-sm font-bold text-text-primary">Category-wise Summary</h3>
               <p className="text-xs text-text-secondary">
@@ -223,7 +223,7 @@ export const CategoryLedgerPage: React.FC<CategoryLedgerPageProps> = ({ mode }) 
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
             {categorySummaries.map((item) => {
               const meta = getCategoryMeta(item.category, theme);
               const Icon = meta.icon;
@@ -238,7 +238,7 @@ export const CategoryLedgerPage: React.FC<CategoryLedgerPageProps> = ({ mode }) 
                       prev === item.category ? 'all' : item.category
                     )
                   }
-                  className={`p-3.5 rounded-xl border text-left transition-all ${
+                  className={`p-3 sm:p-3.5 rounded-xl border text-left transition-all min-w-0 ${
                     active
                       ? 'bg-accent-green-soft border-accent-green'
                       : 'bg-bg-elevated border-border hover:border-border-strong'
@@ -256,7 +256,7 @@ export const CategoryLedgerPage: React.FC<CategoryLedgerPageProps> = ({ mode }) 
                     </span>
                   </div>
                   <p className="text-xs font-bold text-text-primary truncate">{item.category}</p>
-                  <p className="text-sm font-bold tabular-nums text-text-primary mt-0.5">
+                  <p className="text-xs sm:text-sm font-bold tabular-nums text-text-primary mt-0.5 truncate">
                     {formatCurrency(item.amount, currency)}
                   </p>
                   <p className="text-[11px] text-text-secondary mt-0.5">
@@ -268,7 +268,7 @@ export const CategoryLedgerPage: React.FC<CategoryLedgerPageProps> = ({ mode }) 
           </div>
         </div>
 
-        <div className="xl:col-span-5 bank-card p-5 sm:p-6 flex flex-col">
+        <div className="xl:col-span-5 bank-card p-5 sm:p-6 flex flex-col min-w-0">
           <div className="mb-4">
             <h3 className="text-sm font-bold text-text-primary">Distribution by Category</h3>
             <p className="text-xs text-text-secondary">Visual magnitude comparison</p>

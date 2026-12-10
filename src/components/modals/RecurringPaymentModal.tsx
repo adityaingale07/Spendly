@@ -140,7 +140,7 @@ export const RecurringPaymentModal: React.FC<RecurringPaymentModalProps> = ({
           <button
             type="button"
             onClick={() => handleTypeChange('expense')}
-            className={`py-2 rounded-lg text-sm font-semibold transition-all ${
+            className={`py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
               type === 'expense'
                 ? 'bg-accent-danger-soft text-accent-danger border border-accent-danger/30'
                 : 'text-text-secondary hover:text-text-primary'
@@ -151,7 +151,7 @@ export const RecurringPaymentModal: React.FC<RecurringPaymentModalProps> = ({
           <button
             type="button"
             onClick={() => handleTypeChange('income')}
-            className={`py-2 rounded-lg text-sm font-semibold transition-all ${
+            className={`py-2 px-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
               type === 'income'
                 ? 'bg-accent-green-soft text-accent-green border border-accent-green/30'
                 : 'text-text-secondary hover:text-text-primary'

@@ -54,10 +54,10 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative z-10 w-full ${maxWidthClass} bg-bg-card border border-border rounded-t-2xl sm:rounded-2xl shadow-elevated max-h-[92vh] flex flex-col overflow-hidden`}
+            className={`relative z-10 w-full ${maxWidthClass} bg-bg-card border border-border rounded-t-2xl sm:rounded-2xl shadow-elevated max-h-[90dvh] sm:max-h-[92vh] flex flex-col overflow-hidden`}
           >
-            <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-border">
-              <div>
+            <div className="flex items-start justify-between gap-4 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-border">
+              <div className="min-w-0">
                 <h2 id="modal-title" className="text-base sm:text-lg font-bold text-text-primary">
                   {title}
                 </h2>
@@ -67,12 +67,14 @@ export const Modal: React.FC<ModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors"
+                className="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-5 overflow-y-auto">{children}</div>
+            <div className="p-4 sm:p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-5 overflow-y-auto overscroll-y-contain">
+              {children}
+            </div>
           </motion.div>
         </div>
       )}

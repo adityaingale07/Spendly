@@ -196,11 +196,11 @@ export const SavingsPage: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="inline-flex items-center p-1 rounded-xl bg-bg-card border border-border">
+      <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center p-1 rounded-xl bg-bg-card border border-border">
         <button
           type="button"
           onClick={() => setTab('active')}
-          className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+          className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-center ${
             tab === 'active'
               ? 'bg-accent-green text-accent-green-fg'
               : 'text-text-secondary hover:text-text-primary'
@@ -211,7 +211,7 @@ export const SavingsPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setTab('completed')}
-          className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+          className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-semibold transition-all text-center ${
             tab === 'completed'
               ? 'bg-accent-green text-accent-green-fg'
               : 'text-text-secondary hover:text-text-primary'
@@ -255,7 +255,7 @@ export const SavingsPage: React.FC = () => {
             const goalContribs = showAllContribs ? allGoalContribs : allGoalContribs.slice(0, 3);
 
             return (
-              <div key={goal.id} className="bank-card p-6 flex flex-col justify-between gap-5">
+              <div key={goal.id} className="bank-card p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
                     <div
@@ -308,7 +308,7 @@ export const SavingsPage: React.FC = () => {
 
                 {/* Progress Indicator */}
                 <div className="space-y-2.5">
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
                       <span className="text-xl font-bold tabular-nums text-text-primary">
                         {formatCurrency(goal.current_amount, currency)}
@@ -329,7 +329,7 @@ export const SavingsPage: React.FC = () => {
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-text-secondary">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-text-secondary">
                     <span>
                       {isDone
                         ? 'Target funded in full'

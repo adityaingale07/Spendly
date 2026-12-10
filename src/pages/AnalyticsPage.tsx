@@ -176,7 +176,7 @@ export const AnalyticsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between sm:justify-start gap-2">
           <label htmlFor="analytics-year" className="text-xs font-semibold text-text-secondary">
             Fiscal Year
           </label>
@@ -253,7 +253,7 @@ export const AnalyticsPage: React.FC = () => {
 
       {/* Monthly Income vs Expense & Savings Rate Trajectory */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <div className="xl:col-span-7 bank-card p-5 sm:p-6">
+        <div className="xl:col-span-7 bank-card p-5 sm:p-6 min-w-0">
           <div className="mb-4">
             <h3 className="text-sm font-bold text-text-primary">
               Monthly Income vs Expense ({selectedYear})
@@ -298,7 +298,7 @@ export const AnalyticsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="xl:col-span-5 bank-card p-5 sm:p-6">
+        <div className="xl:col-span-5 bank-card p-5 sm:p-6 min-w-0">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-text-primary">Savings Rate Progression</h3>
@@ -339,7 +339,7 @@ export const AnalyticsPage: React.FC = () => {
 
       {/* Spending Patterns by Day of Week & Category Analysis */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <div className="xl:col-span-5 bank-card p-5 sm:p-6">
+        <div className="xl:col-span-5 bank-card p-5 sm:p-6 min-w-0">
           <div className="mb-4">
             <h3 className="text-sm font-bold text-text-primary">Weekday Spending Patterns</h3>
             <p className="text-xs text-text-secondary">
@@ -376,7 +376,7 @@ export const AnalyticsPage: React.FC = () => {
         </div>
 
         {/* Top Spending Categories Ranked */}
-        <div className="xl:col-span-7 bank-card p-5 sm:p-6">
+        <div className="xl:col-span-7 bank-card p-5 sm:p-6 min-w-0">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-text-primary">Top Spending Categories</h3>
@@ -393,7 +393,7 @@ export const AnalyticsPage: React.FC = () => {
             </p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-              <div className="md:col-span-5 h-56">
+              <div className="md:col-span-5 h-56 min-w-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
@@ -420,25 +420,25 @@ export const AnalyticsPage: React.FC = () => {
                 </ResponsiveContainer>
               </div>
 
-              <div className="md:col-span-7 space-y-3">
+              <div className="md:col-span-7 space-y-3 min-w-0">
                 {topCategories.slice(0, 6).map((cat) => {
                   const meta = getCategoryMeta(cat.category, theme);
                   const Icon = meta.icon;
                   return (
                     <div key={cat.category} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <div className="flex items-center gap-2 font-semibold text-text-primary">
-                          <Icon className="w-3.5 h-3.5" style={{ color: meta.color }} />
-                          <span>{cat.category}</span>
-                          <span className="text-[11px] font-normal text-text-secondary">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <div className="flex items-center gap-2 font-semibold text-text-primary min-w-0">
+                          <Icon className="w-3.5 h-3.5 shrink-0" style={{ color: meta.color }} />
+                          <span className="truncate">{cat.category}</span>
+                          <span className="text-[11px] font-normal text-text-secondary shrink-0">
                             ({cat.count} txns)
                           </span>
                         </div>
-                        <div className="tabular-nums font-bold text-text-primary">
+                        <div className="tabular-nums font-bold text-text-primary shrink-0">
                           {formatCurrency(cat.amount, currency)}
                         </div>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center justify-between sm:justify-start gap-2">
                         <div className="flex-1 h-1.5 rounded-full bg-bg-elevated overflow-hidden">
                           <div
                             className="h-full rounded-full"
@@ -463,7 +463,7 @@ export const AnalyticsPage: React.FC = () => {
 
       {/* Month-over-Month Category Comparison Table + Rolling Wealth Curve */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <div className="xl:col-span-7 bank-card p-5 sm:p-6">
+        <div className="xl:col-span-7 bank-card p-5 sm:p-6 min-w-0">
           <div className="mb-4">
             <h3 className="text-sm font-bold text-text-primary">Monthly Category Comparison</h3>
             <p className="text-xs text-text-secondary">
@@ -476,55 +476,91 @@ export const AnalyticsPage: React.FC = () => {
               Insufficient data across current and previous month.
             </p>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-border text-text-secondary uppercase tracking-wider text-[11px]">
-                    <th className="py-2.5 pr-4 font-semibold">Category</th>
-                    <th className="py-2.5 px-3 font-semibold text-right">Previous Month</th>
-                    <th className="py-2.5 px-3 font-semibold text-right">Current Month</th>
-                    <th className="py-2.5 pl-3 font-semibold text-right">Variance</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border-subtle">
-                  {monthlyCategoryComparison.map((row) => {
-                    const higher = row.current > row.previous;
-                    return (
-                      <tr key={row.category} className="hover:bg-bg-hover/60 transition-colors">
-                        <td className="py-3 pr-4 font-semibold text-text-primary">{row.category}</td>
-                        <td className="py-3 px-3 text-right tabular-nums text-text-secondary">
-                          {formatCurrency(row.previous, currency)}
-                        </td>
-                        <td className="py-3 px-3 text-right tabular-nums font-semibold text-text-primary">
-                          {formatCurrency(row.current, currency)}
-                        </td>
-                        <td className="py-3 pl-3 text-right tabular-nums">
-                          <span
-                            className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md font-semibold ${
-                              higher
-                                ? 'bg-accent-danger-soft text-accent-danger'
-                                : 'bg-accent-green-soft text-accent-green'
-                            }`}
-                          >
-                            {higher ? (
-                              <ArrowUpRight className="w-3 h-3" />
-                            ) : (
-                              <ArrowDownRight className="w-3 h-3" />
-                            )}
-                            {row.changePct >= 0 ? '+' : ''}
-                            {row.changePct.toFixed(1)}%
-                          </span>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <>
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-border text-text-secondary uppercase tracking-wider text-[11px]">
+                      <th className="py-2.5 pr-4 font-semibold">Category</th>
+                      <th className="py-2.5 px-3 font-semibold text-right">Previous Month</th>
+                      <th className="py-2.5 px-3 font-semibold text-right">Current Month</th>
+                      <th className="py-2.5 pl-3 font-semibold text-right">Variance</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border-subtle">
+                    {monthlyCategoryComparison.map((row) => {
+                      const higher = row.current > row.previous;
+                      return (
+                        <tr key={row.category} className="hover:bg-bg-hover/60 transition-colors">
+                          <td className="py-3 pr-4 font-semibold text-text-primary">{row.category}</td>
+                          <td className="py-3 px-3 text-right tabular-nums text-text-secondary">
+                            {formatCurrency(row.previous, currency)}
+                          </td>
+                          <td className="py-3 px-3 text-right tabular-nums font-semibold text-text-primary">
+                            {formatCurrency(row.current, currency)}
+                          </td>
+                          <td className="py-3 pl-3 text-right tabular-nums">
+                            <span
+                              className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md font-semibold ${
+                                higher
+                                  ? 'bg-accent-danger-soft text-accent-danger'
+                                  : 'bg-accent-green-soft text-accent-green'
+                              }`}
+                            >
+                              {higher ? (
+                                <ArrowUpRight className="w-3 h-3" />
+                              ) : (
+                                <ArrowDownRight className="w-3 h-3" />
+                              )}
+                              {row.changePct >= 0 ? '+' : ''}
+                              {row.changePct.toFixed(1)}%
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="md:hidden divide-y divide-border-subtle">
+                {monthlyCategoryComparison.map((row) => {
+                  const higher = row.current > row.previous;
+                  return (
+                    <div key={row.category} className="py-3 first:pt-0 last:pb-0 space-y-1.5 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-text-primary truncate">{row.category}</span>
+                        <span
+                          className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md font-semibold tabular-nums shrink-0 ${
+                            higher
+                              ? 'bg-accent-danger-soft text-accent-danger'
+                              : 'bg-accent-green-soft text-accent-green'
+                          }`}
+                        >
+                          {higher ? (
+                            <ArrowUpRight className="w-3 h-3" />
+                          ) : (
+                            <ArrowDownRight className="w-3 h-3" />
+                          )}
+                          {row.changePct >= 0 ? '+' : ''}
+                          {row.changePct.toFixed(1)}%
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums text-text-secondary">
+                        <span>Prev: {formatCurrency(row.previous, currency)}</span>
+                        <span className="font-semibold text-text-primary">
+                          Curr: {formatCurrency(row.current, currency)}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
           )}
         </div>
 
-        <div className="xl:col-span-5 bank-card p-5 sm:p-6">
+        <div className="xl:col-span-5 bank-card p-5 sm:p-6 min-w-0">
           <div className="mb-4">
             <h3 className="text-sm font-bold text-text-primary">12-Month Net Balance Trajectory</h3>
             <p className="text-xs text-text-secondary">Cumulative liquidity growth curve</p>

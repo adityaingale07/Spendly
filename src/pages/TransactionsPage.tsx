@@ -171,37 +171,37 @@ export const TransactionsPage: React.FC = () => {
       </div>
 
       {/* Summary Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="bank-card p-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
+        <div className="bank-card p-3.5 sm:p-4 min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
             Matching Entries
           </p>
-          <p className="text-xl font-bold text-text-primary mt-1 tabular-nums">
+          <p className="text-base sm:text-xl font-bold text-text-primary mt-1 tabular-nums truncate">
             {filteredSummary.count}
           </p>
         </div>
-        <div className="bank-card p-4">
+        <div className="bank-card p-3.5 sm:p-4 min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
             Filtered Income
           </p>
-          <p className="text-xl font-bold text-accent-green mt-1 tabular-nums">
+          <p className="text-base sm:text-xl font-bold text-accent-green mt-1 tabular-nums truncate">
             {formatCurrency(filteredSummary.income, currency)}
           </p>
         </div>
-        <div className="bank-card p-4">
+        <div className="bank-card p-3.5 sm:p-4 min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
             Filtered Expenses
           </p>
-          <p className="text-xl font-bold text-accent-danger mt-1 tabular-nums">
+          <p className="text-base sm:text-xl font-bold text-accent-danger mt-1 tabular-nums truncate">
             {formatCurrency(filteredSummary.expense, currency)}
           </p>
         </div>
-        <div className="bank-card p-4">
+        <div className="bank-card p-3.5 sm:p-4 min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
             Net Flow
           </p>
           <p
-            className={`text-xl font-bold mt-1 tabular-nums ${
+            className={`text-base sm:text-xl font-bold mt-1 tabular-nums truncate ${
               filteredSummary.net >= 0 ? 'text-text-primary' : 'text-accent-danger'
             }`}
           >
@@ -301,9 +301,9 @@ export const TransactionsPage: React.FC = () => {
         </div>
 
         {/* Date Range Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border-subtle">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 pt-2 border-t border-border-subtle">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0">
               <label htmlFor="tx-from" className="text-xs font-medium text-text-secondary">
                 From
               </label>
@@ -312,10 +312,10 @@ export const TransactionsPage: React.FC = () => {
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="bank-input px-2.5 py-1.5 text-xs"
+                className="bank-input w-full sm:w-auto px-2.5 py-1.5 text-xs"
               />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0">
               <label htmlFor="tx-to" className="text-xs font-medium text-text-secondary">
                 To
               </label>
@@ -324,7 +324,7 @@ export const TransactionsPage: React.FC = () => {
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="bank-input px-2.5 py-1.5 text-xs"
+                className="bank-input w-full sm:w-auto px-2.5 py-1.5 text-xs"
               />
             </div>
           </div>
@@ -533,7 +533,7 @@ export const TransactionsPage: React.FC = () => {
                     </p>
                   )}
 
-                  <div className="flex items-center justify-between pt-1 border-t border-border-subtle">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border-subtle">
                     <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-bg-elevated border border-border text-text-secondary">
                       {tx.payment_method}
                     </span>
