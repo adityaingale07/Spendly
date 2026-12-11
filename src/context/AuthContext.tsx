@@ -149,7 +149,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!supabase || !isSupabaseConfigured) {
       return {
         error:
-          'Supabase credentials are not configured in .env yet. Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY or launch Preview Sandbox.',
+          'Authentication service is unavailable right now. Please try again later or launch Preview Sandbox.',
       };
     }
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -173,7 +173,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!supabase || !isSupabaseConfigured) {
         return {
           error:
-            'Supabase credentials are not configured in .env yet. Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY or launch Preview Sandbox.',
+            'Authentication service is unavailable right now. Please try again later or launch Preview Sandbox.',
         };
       }
       const savedTheme = (() => {
@@ -228,7 +228,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const requestPasswordReset = useCallback(async (email: string) => {
     if (!supabase || !isSupabaseConfigured) {
       return {
-        error: 'Supabase is not configured yet. Password recovery requires live Supabase Auth.',
+        error: 'Password recovery is unavailable right now. Please try again later.',
       };
     }
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
@@ -244,7 +244,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return { error: 'Password changes are disabled in Demo Sandbox mode.' };
       }
       if (!supabase || !isSupabaseConfigured) {
-        return { error: 'Supabase is not configured yet.' };
+        return { error: 'Password updates are unavailable right now.' };
       }
       const { error } = await supabase.auth.updateUser({ password: newPassword });
       if (error) return { error: error.message };
